@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jobtracker_user
+      POSTGRES_PASSWORD: jobtracker_password
+      POSTGRES_DB: jobtracker
+    ports:
+      - '5433:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  app:
+    depends_on:
+      - db
+    image: jobtracker:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=postgresql://jobtracker_user:jobtracker_password@db:5432/jobtracker?schema=public
+      - FRONTEND_URL=http://localhost:3001
+      - NODE_ENV=production
+      - PORT=3001
+    ports:
+      - '3001:3001'
+
+  e2e:
+    image: mcr.microsoft.com/playwright:latest
+    working_dir: /app
+    volumes:
+      - ./:/app
+    depends_on:
+      - app
+    command:
+      - sh
+      - -c
+      - npm ci && npm run e2e
+    environment:
+      CI: 'true'
+
+volumes:
+  db-data: {}

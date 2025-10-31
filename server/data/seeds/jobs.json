@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Example Software Engineer",
+    "company": "Example Inc.",
+    "location": "Metropolis, Country",
+    "description": "Build and maintain scalable web applications to support global users.",
+    "type": "FULL_TIME",
+    "technologies": ["React", "Node.js", "TypeScript"],
+    "requirements": ["3+ years of experience with React", "Strong TypeScript skills"],
+    "benefits": ["Health insurance", "Remote work options", "Professional development"],
+    "status": "APPLIED",
+    "priority": "MEDIUM",
+    "contactWebsite": "https://example.com/careers",
+    "contactEmail": "careers@example.com",
+    "applicationDate": "2025-06-20T12:00:00.000Z",
+    "lastContact": "2025-06-21T12:00:00.000Z",
+    "notes": "Follow up next week"
+  }
+]
